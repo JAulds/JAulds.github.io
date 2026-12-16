@@ -110,6 +110,27 @@
   .store small { display: block; font-size: .7rem; opacity: .85; }
   .store b { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; }
 
+  .research { margin-top: 3.5rem; }
+  .doc-icon {
+    width: 124px; height: 124px; border-radius: 28px; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #7a5cff, #3b2fb8);
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 8px 10px -4px rgba(40, 20, 60, .3);
+  }
+  .doc-icon svg { width: 68px; height: 68px; }
+  .paper {
+    display: flex; align-items: center; gap: .9rem;
+    text-decoration: none;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: .9rem 1.1rem;
+    max-width: 560px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .paper:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .paper svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+  .paper span { font-weight: 700; line-height: 1.35; }
   .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .975rem; }
   .links a {
     color: var(--accent); font-weight: 500;
@@ -122,14 +143,15 @@
 
   @media (max-width: 620px) {
     .app { grid-template-columns: 1fr; }
-    .icon { width: 96px; height: 96px; }
+    .icon, .doc-icon { width: 96px; height: 96px; border-radius: 22px; }
+    .doc-icon svg { width: 52px; height: 52px; }
     .hero-grid { grid-template-columns: 1fr; }
     .monitor { justify-self: start; max-width: 300px; }
     .store { flex: 1 1 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     .monitor .cursor { animation: none; }
-    .store { transition: none; }
+    .store, .paper { transition: none; }
   }
 </style>
 </head>
@@ -139,7 +161,7 @@
   <div class="wrap hero-grid">
     <div>
       <h1>Jackson Aulds</h1>
-      <p class="tagline">Indie Developer.</p>
+      <p class="tagline">Indie Developer and Software Engineer.</p>
     </div>
     <svg class="monitor" viewBox="0 0 360 320" role="img" aria-label="Retro computer monitor showing a Python program that prints Hello, World!">
       <!-- body -->
@@ -210,6 +232,31 @@
       </div>
     </div>
   </article>
+  <section class="research" aria-labelledby="research-heading">
+    <h2 id="research-heading">Research</h2>
+
+    <article class="app">
+      <div class="doc-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5h17l9 9v29H12z" fill="rgba(255,255,255,.14)"/>
+          <path d="M29 5v9h9"/>
+          <path d="M18 24h14M18 30h14M18 36h8"/>
+        </svg>
+      </div>
+
+      <div>
+        <h3>Master&rsquo;s Thesis</h3>
+        <p>Graduate research on speech technology, available to read online.</p>
+
+        <a class="paper" href="https://drive.google.com/file/d/1snkPlU1H_OtGiIAOnmR8FduBPW8cULg5/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
+          </svg>
+          <span>Neural Accent Detection for End-to-End STT/TTS Conversational Systems</span>
+        </a>
+      </div>
+    </article>
+  </section>
 </main>
 
 <footer>
